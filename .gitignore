@@ -1,0 +1,38 @@
+# Large APK binaries (>100MB GitHub git limit) — upload via GitHub Releases
+*.apk
+*.idsig
+
+# Reference Pie repo & downloaded tools
+chrome_pi_mobile/
+tools/
+
+# Intermediate build artifacts, unpacked smali/dex/libs, device screenshots & logs
+work/apk_orig/
+work/decoded/
+work/dex_orig/
+work/dex_patched/
+work/l8_lib/
+work/l8_out/
+work/libs/
+work/libs_orig/
+work/libs_patched/
+work/out/
+work/syslibs/
+work/smali/classes/
+work/smali/classes2/
+work/smali/classes3/
+work/smali/classes4/
+work/smali/classes5/
+work/smali/classes6/org/chromium/content/
+work/*.apk
+work/*.png
+work/*.txt
+work/*.log
+work/*.so
+work/*.dex
+work/*.o
+
+# OS / editor noise
+.DS_Store
+__pycache__/
+*.pyc
