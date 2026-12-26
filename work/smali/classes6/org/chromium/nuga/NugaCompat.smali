@@ -1217,3 +1217,99 @@
     const/4 v0, 0x0
     return-object v0
 .end method
+
+.method public static getAccessibilityPaneTitle(Landroid/view/View;)Ljava/lang/CharSequence;
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v1, 0x1c
+    if-lt v0, v1, :cond_legacy
+
+    invoke-virtual {p0}, Landroid/view/View;->getAccessibilityPaneTitle()Ljava/lang/CharSequence;
+    move-result-object v0
+    return-object v0
+
+    :cond_legacy
+    const/4 v0, 0x0
+    return-object v0
+.end method
+
+.method public static isAccessibilityHeading(Landroid/view/View;)Z
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v1, 0x1c
+    if-lt v0, v1, :cond_legacy
+
+    invoke-virtual {p0}, Landroid/view/View;->isAccessibilityHeading()Z
+    move-result v0
+    return v0
+
+    :cond_legacy
+    const/4 v0, 0x0
+    return v0
+.end method
+
+.method public static isScreenReaderFocusable(Landroid/view/View;)Z
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v1, 0x1c
+    if-lt v0, v1, :cond_legacy
+
+    invoke-virtual {p0}, Landroid/view/View;->isScreenReaderFocusable()Z
+    move-result v0
+    return v0
+
+    :cond_legacy
+    const/4 v0, 0x0
+    return v0
+.end method
+
+.method public static stringJoin(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+    .locals 1
+
+    invoke-static {p0, p1}, Landroid/text/TextUtils;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public static stringJoin(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;
+    .locals 1
+
+    invoke-static {p0, p1}, Landroid/text/TextUtils;->join(Ljava/lang/CharSequence;[Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public static isLocationEnabled(Landroid/location/LocationManager;)Z
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v1, 0x1c
+    if-lt v0, v1, :cond_legacy
+
+    invoke-virtual {p0}, Landroid/location/LocationManager;->isLocationEnabled()Z
+    move-result v0
+    return v0
+
+    :cond_legacy
+    :try_start
+    const-string v0, "gps"
+    invoke-virtual {p0, v0}, Landroid/location/LocationManager;->isProviderEnabled(Ljava/lang/String;)Z
+    move-result v0
+    if-nez v0, :cond_true
+    const-string v0, "network"
+    invoke-virtual {p0, v0}, Landroid/location/LocationManager;->isProviderEnabled(Ljava/lang/String;)Z
+    move-result v0
+    return v0
+    :cond_true
+    const/4 v0, 0x1
+    return v0
+    :try_end
+    .catch Ljava/lang/Exception; {:try_start .. :try_end} :catch_e
+
+    :catch_e
+    const/4 v0, 0x0
+    return v0
+.end method

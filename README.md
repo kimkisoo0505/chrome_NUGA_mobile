@@ -50,8 +50,12 @@ adb shell cmd package compile -m speed -f com.android.chrome.pie
 - **API 26~29 백포트 및 가드**:
   - `ModernLinker` 비활성화, `SplitCompatAppComponentFactory` / `DelegateLastClassLoader` / `BundleUtils.g`(`ContextImpl.mClassLoader`) 우회
   - `NotificationCompat`(`s7i.smali`), `Notification.getChannelId`, `NotificationManager` 채널 API(`x8i.smali`, `v8i.smali`, `g91.smali`), 지연 시작 알림 통계 콜백(`nai.smali`) 가드
+  - `TransitionListenerAdapter` 백포트 (`org.chromium.nuga.TransitionListenerAdapter`) — 설정 / `Chrome 정보` 화면 전환 크래시 해결
+  - `View.getAccessibilityPaneTitle` / `isAccessibilityHeading` / `isScreenReaderFocusable` 백포트 — `새 탭 페이지 맞춤설정` 등 하단 시트(`BottomSheetController`) 크래시 해결
+  - `String.join` (`TextUtils.join` 백포트, 25곳) 및 `LocationManager.isLocationEnabled` (`isProviderEnabled` 백포트)
   - `Application.getProcessName`, `ApplicationInfo.splitNames`, `Context.registerReceiver(flags)`, `Handler.createAsync`, `View.requireViewById` → `findViewById`, `java.util.Base64`, `AudioFocusDelegate` 레거시 오디오 포커스 전환, `AutofillManager`/`TextClassifier`/`OnUnhandledKeyEventListener` 가드 등
 
-### 3. Manifest & 빌드 파이프라인 (`work/build_apk.py`)
-- `AndroidManifest.xml` 바이너리 인플레이스 패치(`minSdkVersion` `28` → `24`, `resources.arsc` 무손상 유지)
+### 3. Manifest, 아이콘 & 빌드 파이프라인 (`work/build_apk.py`)
+- `AndroidManifest.xml` 바이너리 인플레이스 패치(`minSdkVersion` `28` → `24`, `icon`/`roundIcon`을 API 26 `<adaptive-icon>` XML에서 5종 해상도 PNG 리소스 `0x7f110002`로 변경)
+- Android 7.0 런처용 고해상도 원형 PNG 아이콘 5종 (`mdpi`~`xxxhdpi`, `work/icons/`) 적용
 - `.so` 4096바이트 페이지 정렬 + `uber-apk-signer` v2/v3 서명

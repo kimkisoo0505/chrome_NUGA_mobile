@@ -31,6 +31,7 @@ work/*.log
 work/*.so
 work/*.dex
 work/*.o
+work/icons/preview.png
 
 # OS / editor noise
 .DS_Store

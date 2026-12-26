@@ -5,6 +5,7 @@ BASE_APK = '/Users/imac/vscode/chrome_NUGA_mobile/chrome_pi_mobile/chrome160_pie
 WORK = '/Users/imac/vscode/chrome_NUGA_mobile/work'
 LIBS_PATCHED = os.path.join(WORK, 'libs_patched')
 DEX_PATCHED = os.path.join(WORK, 'dex_patched')
+ICONS_DIR = os.path.join(WORK, 'icons')
 TOOLS = '/Users/imac/vscode/chrome_NUGA_mobile/tools'
 
 OUT_UNSIGNED = os.path.join(WORK, 'chrome160_nuga_unsigned.apk')
@@ -15,7 +16,12 @@ def patch_manifest(data: bytes) -> bytes:
     cur_min = struct.unpack_from('<I', buf, 0xf3bc)[0]
     assert cur_min == 28, f"Expected minSdkVersion=28 at 0xf3bc, got {cur_min}"
     struct.pack_into('<I', buf, 0xf3bc, 24)
-    print("Patched AndroidManifest.xml: minSdkVersion 28 -> 24")
+    # Point android:icon & android:roundIcon from API 26 adaptive-icon XML to 0x7f110002 (5-density PNGs)
+    assert struct.unpack_from('<I', buf, 0x11018)[0] == 0x7f09042f
+    assert struct.unpack_from('<I', buf, 0x110f4)[0] == 0x7f090430
+    struct.pack_into('<I', buf, 0x11018, 0x7f110002)
+    struct.pack_into('<I', buf, 0x110f4, 0x7f110002)
+    print("Patched AndroidManifest.xml: minSdkVersion 28 -> 24, icon/roundIcon -> 0x7f110002")
     return bytes(buf)
 
 def write_aligned(zout: zipfile.ZipFile, name: str, raw: bytes, ctype: int, date_time=(2024, 1, 1, 0, 0, 0)):
@@ -44,6 +50,11 @@ def build():
         for fn in os.listdir(DEX_PATCHED):
             if fn.endswith('.dex'):
                 replacements[fn] = (os.path.join(DEX_PATCHED, fn), zipfile.ZIP_DEFLATED)
+    if os.path.isdir(ICONS_DIR):
+        for fn in ('QtC', 'rps', 'PQv', 'EFE', 'ima'):
+            p = os.path.join(ICONS_DIR, fn)
+            if os.path.isfile(p):
+                replacements[f'res/{fn}'] = (p, zipfile.ZIP_STORED)
 
     seen = set()
     print(f"Building aligned {OUT_UNSIGNED} ...")
